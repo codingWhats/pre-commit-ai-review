@@ -1,0 +1,24 @@
+#!/usr/bin/env sh
+set -u
+
+if [ -n "${HOME:-}" ]; then
+  PATH="$HOME/.bun/bin:$HOME/.local/bin:$HOME/.npm-global/bin:/opt/homebrew/bin:/usr/local/bin:${PATH:-}"
+else
+  PATH="/opt/homebrew/bin:/usr/local/bin:${PATH:-}"
+fi
+export PATH
+
+if command -v bun >/dev/null 2>&1; then
+  BUN_BIN="$(command -v bun)"
+elif [ -n "${HOME:-}" ] && [ -x "$HOME/.bun/bin/bun" ]; then
+  BUN_BIN="$HOME/.bun/bin/bun"
+else
+  echo "AI review skipped: bun not found; commit was left untouched." >&2
+  exit 0
+fi
+
+if ! "$BUN_BIN" src/index.ts; then
+  echo "AI review failed; commit was left untouched. Fix the issue and run: bun run review" >&2
+fi
+
+exit 0

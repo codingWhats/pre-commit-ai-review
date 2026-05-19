@@ -1,0 +1,17 @@
+# Codex CLI 项目配置
+project_doc_fallback_filenames = ["AGENTS.md", "CLAUDE.md"]
+
+[features]
+multi_agent = true
+
+[agents]
+max_threads = 4
+max_depth = 1
+
+[agents.code-reviewer]
+description = "审查代码变更中的类型安全、错误处理模式和项目约定是否被遵守。适合在编写或修改代码后、提交前使用。"
+config_file = "agents/code-reviewer.toml"
+
+[agents.agent-sync]
+description = "同步 .claude/、.agents/ 和 .codex/ 目录中的 skills、agents 与 guidance files。新增或修改任意 skill、agent 或 guidance file 后使用。"
+config_file = "agents/agent-sync.toml"

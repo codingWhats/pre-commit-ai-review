@@ -1,0 +1,47 @@
+{
+  "name": "pre-commit-ai-review",
+  "version": "0.2.6",
+  "description": "Local AI post-commit code review CLI for committed Git changes.",
+  "author": "xieqi <qi.xie@quvideo.com>",
+  "module": "src/index.ts",
+  "type": "module",
+  "bin": {
+    "pre-commit-ai-review": "./src/index.ts"
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ],
+  "keywords": [
+    "ai",
+    "pre-commit",
+    "code-review",
+    "git",
+    "cli"
+  ],
+  "engines": {
+    "bun": ">=1.2.0"
+  },
+  "scripts": {
+    "dev": "$npm_execpath src/index.ts",
+    "review": "$npm_execpath src/index.ts",
+    "check": "tsc --noEmit && biome check --error-on-warnings src/ tests/ && $npm_execpath test",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check --error-on-warnings src/ tests/",
+    "format": "biome check --write src/ tests/",
+    "test": "$npm_execpath test",
+    "test:watch": "$npm_execpath test --watch",
+    "build": "$npm_execpath build src/index.ts --outdir dist --target bun",
+    "start": "$npm_execpath src/index.ts",
+    "install-hooks": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.6",
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "neverthrow": "^8.2.0",
+    "zod": "^4.3.6"
+  }
+}
